@@ -1,0 +1,540 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CatÃ¡logo - Naty Nascimento | NateliÃª Hair</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #dcd5c9;
+      --card-bg: rgba(236, 230, 220, 0.85);
+      --text-dark: #2a2421;
+      --text-muted: #5c524c;
+      --accent: #8c7355;
+      --font-title: 'Cinzel', serif;
+      --font-body: 'Montserrat', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #111;
+      font-family: var(--font-body);
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px 0;
+    }
+
+    /* Mockup Celular */
+    .phone-container {
+      width: 100%;
+      max-width: 414px;
+      background: var(--bg);
+      min-height: 844px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+      border-radius: 35px;
+      overflow: hidden;
+      position: relative;
+      border: 8px solid #222;
+    }
+
+    .scroll-content {
+      height: 100%;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+    .scroll-content::-webkit-scrollbar { display: none; }
+
+    /* 1. CAPA - FOTO DE FUNDO INTEGRADA */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 720px;
+      background: #dcd5c9;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 40px 20px 30px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Foto recortada em marca d'Ã¡gua/fundo suave */
+    .hero-bg-photo {
+      position: absolute;
+      bottom: 0;
+      right: -20px;
+      width: 110%;
+      max-width: 450px;
+      height: 75%;
+      object-fit: cover;
+      object-position: top center;
+      opacity: 0.85;
+      mask-image: linear-gradient(to top, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .hero .top-name {
+      letter-spacing: 5px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-title);
+      font-size: 2.6rem;
+      font-weight: 400;
+      letter-spacing: 3px;
+      line-height: 1.1;
+      color: #1a1614;
+    }
+
+    .hero h1 span {
+      display: block;
+      font-size: 1.1rem;
+      letter-spacing: 7px;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .hero-footer {
+      position: relative;
+      z-index: 2;
+      margin-top: auto;
+      margin-bottom: 20px;
+      background: rgba(220, 213, 201, 0.7);
+      padding: 10px 20px;
+      border-radius: 20px;
+      backdrop-filter: blur(5px);
+    }
+
+    .hero .instagram {
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    /* 2. QUEM SOU EU (TEXTO HUMANO E ACOLHEDOR) */
+    .section-sobre {
+      padding: 45px 25px;
+      background: var(--bg);
+      position: relative;
+    }
+
+    .section-sobre::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 25px; right: 25px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--accent), transparent);
+    }
+
+    .section-title {
+      font-family: var(--font-title);
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      color: var(--text-dark);
+      margin-bottom: 25px;
+    }
+
+    .bio-text {
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      text-align: justify;
+    }
+
+    .bio-text strong {
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .quote-box {
+      background: var(--card-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 20px;
+      margin: 30px 0;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-dark);
+      font-style: italic;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    }
+
+    .tag-line {
+      text-align: center;
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 25px;
+    }
+
+    /* 3. SERVIÃ‡OS */
+    .section-servicos {
+      padding: 40px 20px;
+      background: var(--card-bg);
+    }
+
+    .cat-title {
+      font-family: var(--font-title);
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      color: var(--text-dark);
+      margin-bottom: 25px;
+      border-bottom: 1px solid rgba(140,115,85,0.3);
+      padding-bottom: 10px;
+    }
+
+    .service-item {
+      margin-bottom: 25px;
+      background: rgba(255,255,255,0.4);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(140,115,85,0.2);
+    }
+
+    .service-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+
+    .service-name {
+      font-family: var(--font-title);
+      font-size: 1.05rem;
+      letter-spacing: 1px;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .service-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .service-info {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-top: 4px;
+    }
+
+    .service-price {
+      font-family: var(--font-title);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 6px;
+    }
+
+    .note-box {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: rgba(140,115,85,0.1);
+      border-left: 2px solid var(--accent);
+      padding: 6px 10px;
+      border-radius: 0 4px 4px 0;
+      margin-top: 8px;
+    }
+
+    .obs-tip {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 6px;
+    }
+
+    /* 4. INFORMAÃ‡Ã•ES E PAGAMENTO */
+    .section-info {
+      padding: 40px 25px;
+      background: var(--bg);
+    }
+
+    .payment-box {
+      background: var(--card-bg);
+      border: 1px solid var(--accent);
+      border-radius: 15px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    }
+
+    .payment-box h4 {
+      font-family: var(--font-title);
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+      color: var(--text-dark);
+    }
+
+    .payment-detail {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .payment-detail strong { color: var(--text-dark); }
+
+    .btn-instagram {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 12px 28px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 12px rgba(140,115,85,0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-container">
+    <div class="scroll-content">
+      
+      <!-- 1. CAPA COM A FOTO EM FUNDO INTEGRAÃ‡ÃƒO (MARCA D'ÃGUA SUAVE) -->
+      <div class="hero">
+        <div class="hero-content">
+          <div class="top-name">NATELIÃŠ HAIR</div>
+          <h1>CATÃLOGO<span>DE SERVIÃ‡OS</span></h1>
+        </div>
+
+        <!-- Foto recortada integrada ao fundo da capa -->
+        <img src="/naty.png" class="hero-bg-photo" alt="Naty Nascimento">
+
+        <div class="hero-footer">
+          <a href="https://instagram.com/natelie_hair" class="instagram">@natelie_hair</a>
+        </div>
+      </div>
+
+      <!-- 2. QUEM SOU EU (TEXTO ATUALIZADO COM O TEXTO REAL DA NATY) -->
+      <div class="section-sobre">
+        <h2 class="section-title">QUEM SOU EU</h2>
+        
+        <p class="bio-text">
+          OlÃ¡! Sou a <strong>Naty Nascimento</strong>, especialista na arte das tranÃ§as e em quÃ­mica capilar hÃ¡ 18 anos.
+        </p>
+
+        <p class="bio-text">
+          O <strong>NateliÃª Hair</strong> nasceu do desejo de oferecer um atendimento verdadeiramente humanizado. Entendo que mexer no cabelo muitas vezes envolve superar medos, inseguranÃ§as e experiÃªncias passadas.
+        </p>
+
+        <p class="bio-text">
+          Por isso, meu compromisso vai muito alÃ©m da tÃ©cnica: aqui vocÃª Ã© ouvida com paciÃªncia, carinho e respeito, para que a gente reconstrua nÃ£o sÃ³ a saÃºde dos seus fios, mas a sua autoestima.
+        </p>
+
+        <div class="quote-box">
+          "Cuidar do seu cabelo Ã© restaurar sua autoconfianÃ§a e celebrar sua identidade."
+        </div>
+
+        <div class="tag-line">NATELIÃŠ HAIR â€¢ ELEVANDO SUA AUTOESTIMA</div>
+      </div>
+
+      <!-- 3. TRANÃ‡AS & NAGÃ”S -->
+      <div class="section-servicos">
+        <h2 class="cat-title">TRANÃ‡AS & NAGÃ”S</h2>
+
+        <div class="service-item">
+          <div class="service-header">
+            <div class="service-name">NagÃ´ Solta</div>
+            <div class="service-sub">MÃ£o de obra</div>
+          </div>
+          <div class="service-info">Depende do modelo e volume (Estimativa: 10h)</div>
+          <div class="service-price">R$ 330,00</div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-header">
+            <div class="service-name">Chanel</div>
+            <div class="service-sub">MÃ£o de obra</div>
+          </div>
+          <div class="service-info">Depende do modelo e volume (Estimativa: 5h)</div>
+          <div class="service-price">R$ 250,00</div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-name">NagÃ´ Masculino</div>
+          <div class="service-info">Tempo estimado: 3h</div>
+          <div class="service-price">R$ 90,00</div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-name">NagÃ´ Feminino</div>
+          <div class="service-info">Depende do modelo e volume (Estimativa: 3h)</div>
+          <div class="service-price">R$ 180,00</div>
+          <div class="note-box">
+            NagÃ´ com cachos: consultar disponibilidade ou trazer o cacho de sua preferÃªncia.
+          </div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-name">NagÃ´ Rabo de Cavalo ou Coque</div>
+          <div class="service-info">Tempo estimado: 3h</div>
+          <div class="service-price">R$ 200,00</div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-name">NagÃ´ Tiara</div>
+          <div class="service-info">Depende do modelo e volume (Estimativa: 4h)</div>
+          <div class="service-price">R$ 65,00</div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-name">NagÃ´ Lateral e NagÃ´ Topo</div>
+          <div class="service-info">Tempo estimado: 1h</div>
+          <div class="service-price">R$ 35,00</div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-name">NagÃ´ BÃ¡sica para Lace</div>
+          <div class="service-info">Tempo estimado: 3h</div>
+          <div class="service-price">R$ 90,00</div>
+        </div>
+
+        <h2 class="cat-title" style="margin-top: 30px;">ACESSÃ“RIOS</h2>
+        <div class="service-item">
+          <div class="service-name">Fita decorativa</div>
+          <div class="service-price">+ R$ 2,00</div>
+        </div>
+        <div class="service-item">
+          <div class="service-name">Anel decorativo</div>
+          <div class="service-price">+ R$ 2,00</div>
+        </div>
+        <div class="service-item">
+          <div class="service-name">Pingente</div>
+          <div class="service-info">Valor por unidade</div>
+          <div class="service-price">+ R$ 5,00</div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-name">NagÃ´ Simples para Rabo de Cavalo</div>
+          <div class="service-info">Tempo estimado: 3h</div>
+          <div class="service-price">R$ 100,00</div>
+        </div>
+      </div>
+
+      <!-- 4. QUÃMICA E ALISAMENTOS -->
+      <div class="section-servicos">
+        <h2 class="cat-title">QUÃMICA & ALISAMENTOS</h2>
+
+        <div class="service-item">
+          <div class="service-name">Escova Curta</div>
+          <div class="service-info">Estimativa: 45 min</div>
+          <div class="service-price">R$ 35,00</div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-name">Escova MÃ©dia</div>
+          <div class="service-info">Estimativa: 1h30</div>
+          <div class="service-price">R$ 45,00</div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-name">Escova Longa</div>
+          <div class="service-info">Estimativa: 2h30</div>
+          <div class="service-price">R$ 60,00</div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-name">Escova Crespo</div>
+          <div class="service-info">A partir de R$ 50,00 | Estimativa: 1h a 2h30</div>
+          <div class="service-price">R$ 60,00</div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-name">Corte</div>
+          <div class="service-info">Desconto: Corte + Escova R$ 60,00 (qualquer tamanho)<br>Estimativa: 45min + 1h30</div>
+          <div class="service-price">R$ 40,00</div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-name">AplicaÃ§Ã£o de Tintura</div>
+          <div class="service-info">Tinta do cliente | Estimativa: 1h30</div>
+          <div class="service-price">R$ 40,00</div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-name">AplicaÃ§Ã£o de Botox (produto da cliente)</div>
+          <div class="service-info">Estimativa: 3h</div>
+          <div class="service-price">R$ 100,00</div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-name">AplicaÃ§Ã£o de Botox (produto NateliÃª)</div>
+          <div class="service-info">Estimativa: 3h</div>
+          <div class="service-price">R$ 130,00</div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-name">AplicaÃ§Ã£o de Progressiva (produto da cliente)</div>
+          <div class="service-info">Estimativa: 1h</div>
+          <div class="service-price">R$ 100,00</div>
+          <div class="obs-tip">
+            *Nota: Por se tratar de produto fornecido pela cliente, a profissional nÃ£o assume responsabilidade pelo resultado final.
+          </div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-name">Progressiva (Raiz)</div>
+          <div class="service-info">Consultar valor para cabelo inteiro / transiÃ§Ã£o crespo (GLOBAL)<br>Estimativa: 1h30 (raiz) | 2h a 4h (inteiro)</div>
+          <div class="service-price">R$ 170,00</div>
+          <div class="obs-tip">
+            TÃ©cnica inspirada no Liso Perfeito Global â€” 100% personalizada.
+          </div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-name">Blindagem Capilar</div>
+          <div class="service-info">Efeito espelho no fio capilar | TÃ©cnica certificada<br>Estimativa: 1h30</div>
+          <div class="service-price">R$ 60,00</div>
+        </div>
+      </div>
+
+      <!-- 5. INFORMAÃ‡Ã•ES E PAGAMENTO -->
+      <div class="section-info">
+        <h2 class="section-title">FORMAS DE PAGAMENTO</h2>
+
+        <div class="payment-box">
+          <h4>PAGAMENTO</h4>
+          <p class="payment-detail"><strong>PIX:</strong> Naty Nascimento</p>
+          <p class="payment-detail"><strong>Dinheiro</strong></p>
+          <p class="payment-detail"><strong>DÃ©bito:</strong> Taxa 1,9%</p>
+          <p class="payment-detail"><strong>CrÃ©dito:</strong> Taxa 4,6%</p>
+          
+          <a href="https://instagram.com/natelie_hair" class="btn-instagram">Instagram @natelie_hair</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
